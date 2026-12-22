@@ -77,6 +77,17 @@ a{color:inherit;text-decoration:none}
 .lecture .body-line{font-size:14.5px;line-height:1.9}
 .toc-fab{display:none;position:fixed;right:18px;bottom:22px;z-index:35;height:48px;padding:0 17px;border:none;border-radius:99px;align-items:center;gap:8px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#D9705F,#B84C42);box-shadow:0 8px 20px rgba(184,76,66,.26),inset 0 1px 0 rgba(255,255,255,.25);font:600 13px var(--font);transition:transform .3s var(--spring)}
 .toc-fab:active{transform:scale(.92)}
+/* DawnUI 05 Essentials · Back to Top — 滚动进度环 */
+.to-top{position:fixed;right:14px;bottom:82px;z-index:35;width:52px;height:52px;border:none;border-radius:50%;cursor:pointer;display:none;place-items:center;background:var(--surface);box-shadow:0 6px 18px rgba(80,64,45,.16);padding:0;transition:transform .3s var(--spring),opacity .3s ease}
+.to-top.show{display:grid}
+.to-top:hover{transform:scale(1.08)}
+.to-top:active{transform:scale(.92)}
+.to-top svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.to-top svg.ring circle{fill:none;stroke-width:2.6}
+.to-top .track{stroke:var(--chip)}
+.to-top .prog{stroke:var(--accent);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .12s linear}
+.to-top .arrow{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.to-top .pct{position:absolute;bottom:-13px;font-size:9px;font-weight:700;color:var(--muted)}
 .toc-drawer{position:fixed;left:0;top:0;z-index:41;width:min(340px,87vw);height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);visibility:hidden;transform:translateX(-102%);transition:transform .34s var(--spring),visibility .34s}
 .toc-drawer.open{visibility:visible;transform:none}
 .toc-head{position:sticky;top:0;background:linear-gradient(120deg,#FFFBF5,#FDF0EB);border-bottom:1px solid var(--line);padding:20px 18px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -112,6 +123,7 @@ a{color:inherit;text-decoration:none}
  .side-title,.sidebar nav{display:none}
  .content{padding:0 18px 60px}.card{padding:16px}.doc-title,.chapter-title{font-size:22px}
  .toc-fab{display:flex}
+ .to-top{bottom:78px;right:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.toc-fab,.toc-drawer,.fav-panel{transition:none}.fav-btn.is-active .fav-fill{animation:none}}
 
@@ -317,7 +329,7 @@ a{color:inherit;text-decoration:none}
   .metrics-band { padding: 18px 18px 4px; }
 }
 </style></head><body>
-<header class="masthead"><div class="brandmark">题</div><div><div class="brand-name">日本概况题库</div><div class="brand-sub">选择题全文 + 讲义全文 · 原文完整保留 · v3 流体玻璃版</div></div><div class="spacer"></div><div class="mast-count">177 道选择题 · 5 章讲义</div></header>
+<header class="masthead"><div class="brandmark">题</div><div><div class="brand-name">日本概况题库</div><div class="brand-sub">选择题全文 + 讲义全文 · 原文完整保留 · v4 进度环版</div></div><div class="spacer"></div><div class="mast-count">177 道选择题 · 5 章讲义</div></header>
 <section class="metrics-band" aria-label="题库概览"><div class="metrics-band-inner"><p class="metrics-kicker">OVERVIEW · 题库概览</p><p class="metrics-title">指尖划过卡片，色彩随之流动</p><div id="glassDeck"></div><p class="metrics-hint">流体玻璃卡片 · 由 DawnUI Glass Metrics 组件改造（Apache-2.0）</p></div></section>
 <div class="shell"><aside class="sidebar" aria-label="章节导航"><div class="search-wrap"><input id="search" type="search" placeholder="搜索题干、选项或讲义" aria-label="搜索"><span class="search-key">/</span></div>
 <p class="side-status" id="status"></p><div class="side-filter"><button class="btn" id="openFav" type="button">收藏列表 <span id="favCount">0</span></button></div><nav><p class="side-title">选择题全文</p><div class="chapter-nav"><a class="side-link" data-chapter="choice-1" href="#choice-1"><span class="side-idx">01</span><span class="side-name">章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-2" href="#choice-2"><span class="side-idx">02</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-3" href="#choice-3"><span class="side-idx">03</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-4" href="#choice-4"><span class="side-idx">04</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-5" href="#choice-5"><span class="side-idx">05</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-6" href="#choice-6"><span class="side-idx">06</span><span class="side-name">第六章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-7" href="#choice-7"><span class="side-idx">07</span><span class="side-name">第七章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-8" href="#choice-8"><span class="side-idx">08</span><span class="side-name">第九章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-9" href="#choice-9"><span class="side-idx">09</span><span class="side-name">第十章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-10" href="#choice-10"><span class="side-idx">10</span><span class="side-name">第十一章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-11" href="#choice-11"><span class="side-idx">11</span><span class="side-name">第十二章</span></a></div><p class="side-title">讲义全文</p><div class="chapter-nav"><a class="side-link" data-chapter="lec-1" href="#lec-1"><span class="side-idx lec">01</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-2" href="#lec-2"><span class="side-idx lec">02</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-3" href="#lec-3"><span class="side-idx lec">03</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-4" href="#lec-4"><span class="side-idx lec">04</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-5" href="#lec-5"><span class="side-idx lec">05</span><span class="side-name">第七章</span></a></div></nav></aside>
@@ -1529,6 +1541,7 @@ C.いつも練習しているから  D.商業の町でビジネス戦法に長�
  
 （4）正月などの年中行事との密接な関わり。
 日本の食文化は、年中行事と密接に関わって育まれてきました。自然の恵みである「食」を分け合い、食の時間を共にすることで、家族や地域の絆を深めてきました。"><p class="body-line">「和食」に4つの特徴があります。</p><p class="body-line">（1）多様で新鮮な食材とその持ち味の尊重。</p><p class="body-line">日本の国土は南北に長く、海、山、里と表情豊かな自然が広がっているため、各地で地域に根差した多様な食材が用いられています。また、素材の味わいを活かす調理技術・調理道具が発達しています。</p><p class="body-line">&nbsp;</p><p class="body-line">（2）健康的な食生活を支える栄養バランス。</p><p class="body-line">一汁三菜を基本とする日本の食事スタイルは理想的な栄養バランスと言われています。また、「うま味」を上手に使うことによって動物性油脂の少ない食生活を実現しており、日本人の長寿や肥満防止に役立っています。</p><p class="body-line">&nbsp;</p><p class="body-line">（3）自然の美しさや季節の移ろいの表現。</p><p class="body-line">食事の場で、自然の美しさや四季の移ろいを表現することも特徴の一つです。季節の花や葉などで料理を飾りつけたり、季節に合った調度品や器を利用したりして、季節感を楽しみます。</p><p class="body-line">&nbsp;</p><p class="body-line">（4）正月などの年中行事との密接な関わり。</p><p class="body-line">日本の食文化は、年中行事と密接に関わって育まれてきました。自然の恵みである「食」を分け合い、食の時間を共にすることで、家族や地域の絆を深めてきました。</p></article></section></section></main></div>
+<button class="to-top" id="toTop" type="button" aria-label="返回顶部"><svg class="ring" viewBox="0 0 52 52" width="52" height="52"><circle class="track" cx="26" cy="26" r="22" pathLength="1"/><circle class="prog" id="toTopProg" cx="26" cy="26" r="22" pathLength="1"/></svg><svg class="arrow" viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span class="pct" id="toTopPct">0%</span></button>
 <button class="toc-fab" id="tocFab" type="button" aria-expanded="false" aria-controls="tocDrawer" aria-label="打开章节目录"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>目录</button>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="toc-drawer" id="tocDrawer" aria-label="章节目录" aria-hidden="true"><div class="toc-head"><div><p class="toc-kicker">快速跳转</p><h2>章节目录</h2></div><button class="btn btn-sm" id="closeToc" type="button">关闭</button></div><div class="toc-entry"><button class="btn" id="openFavFromToc" type="button">我的收藏 <span id="tocFavCount">0</span></button></div><ul class="toc-list"><li class="toc-item" data-chapter="choice-1"><a href="#choice-1"><span class="toc-name">章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-2"><a href="#choice-2"><span class="toc-name">第二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-3"><a href="#choice-3"><span class="toc-name">第三章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-4"><a href="#choice-4"><span class="toc-name">第四章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-5"><a href="#choice-5"><span class="toc-name">第五章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-6"><a href="#choice-6"><span class="toc-name">第六章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-7"><a href="#choice-7"><span class="toc-name">第七章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-8"><a href="#choice-8"><span class="toc-name">第九章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-9"><a href="#choice-9"><span class="toc-name">第十章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-10"><a href="#choice-10"><span class="toc-name">第十一章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-11"><a href="#choice-11"><span class="toc-name">第十二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-1"><a href="#lec-1"><span class="toc-name">讲义 · 第二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-2"><a href="#lec-2"><span class="toc-name">讲义 · 第三章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-3"><a href="#lec-3"><span class="toc-name">讲义 · 第四章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-4"><a href="#lec-4"><span class="toc-name">讲义 · 第五章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-5"><a href="#lec-5"><span class="toc-name">讲义 · 第七章</span><span class="toc-current" hidden>当前</span></a></li></ul></aside>
@@ -2000,9 +2013,21 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
   items.forEach(function(it){var active=cur&&it.getAttribute('data-chapter')===cur.id;it.classList.toggle('is-current',!!active);it.querySelector('.toc-current').hidden=!active});
   sideLinks.forEach(function(a){a.classList.toggle('is-current',!!(cur&&a.getAttribute('data-chapter')===cur.id))});
  }
- window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){updateCurrent();ticking=false})},{passive:true});
+ var toTop=document.getElementById('toTop'), progRing=document.getElementById('toTopProg'), pctLabel=document.getElementById('toTopPct');
+ function updateProgress(){
+  var h=document.documentElement.scrollHeight-innerHeight, p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+  progRing.style.strokeDashoffset=1-p;
+  pctLabel.textContent=Math.round(p*100)+'%';
+  toTop.classList.toggle('show',scrollY>420);
+ }
+ window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){updateCurrent();updateProgress();ticking=false})},{passive:true});
+ toTop.addEventListener('click',function(){
+  var arrow=toTop.querySelector('.arrow');
+  arrow.animate([{transform:'none',opacity:1},{transform:'translateY(-6px)',opacity:0,offset:.42},{transform:'translateY(5px)',opacity:0,offset:.43},{transform:'none',opacity:1}],{duration:640,easing:'cubic-bezier(.4,0,.2,1)'});
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
  search.addEventListener('input',filter);
- updateCurrent();refresh();
+ updateCurrent();updateProgress();refresh();
 })();
 </script>
 </body></html>
