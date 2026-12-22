@@ -32,11 +32,16 @@ a{color:inherit;text-decoration:none}
 .search-key{position:absolute;right:13px;top:10px;color:var(--muted)}
 .side-status{font-size:12px;color:var(--muted);margin:0 0 16px}
 .side-filter{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.side-title{font-size:12px;color:var(--muted);margin:0 0 8px}
-.chapter-nav{margin-bottom:16px}
-.chapter-nav>a{display:block;font-size:14px;font-weight:700;padding:3px 0}
-.chapter-nav>a:hover{color:var(--accent)}
-.chapter-nav>a span{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.side-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink);margin:0 0 10px;letter-spacing:.05em}
+.side-title::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--accent)}
+.chapter-nav{margin:0 0 3px}
+.side-link{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:7px 9px;border-radius:10px;border-left:3px solid transparent;color:var(--ink);transition:background .18s var(--spring),border-color .18s var(--spring),color .18s ease}
+.side-link:hover{background:var(--chip);color:var(--accent)}
+.side-idx{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--chip);color:var(--muted);display:grid;place-items:center;font-size:10px;font-weight:700;transition:background .18s ease,color .18s ease}
+.side-idx.lec{background:var(--support-soft);color:var(--support)}
+.side-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-link.is-current{background:var(--support-soft);border-left-color:var(--support);color:var(--ink)}
+.side-link.is-current .side-idx{background:var(--support);color:#fff}
 .content{flex:1;min-width:0;padding:0 40px 90px;max-width:1120px}
 .doc{padding-top:44px;scroll-margin-top:20px}
 .doc-title{font-size:30px;font-weight:750;letter-spacing:-.6px;margin:0 0 6px;color:var(--ink)}
@@ -110,9 +115,9 @@ a{color:inherit;text-decoration:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.toc-fab,.toc-drawer,.fav-panel{transition:none}.fav-btn.is-active .fav-fill{animation:none}}
 </style></head><body>
-<header class="masthead"><div class="brandmark">题</div><div><div class="brand-name">日本概况题库</div><div class="brand-sub">选择题全文 + 讲义全文 · 原文完整保留 · v2 柔彩版</div></div><div class="spacer"></div><div class="mast-count">177 道选择题 · 5 章讲义</div></header>
+<header class="masthead"><div class="brandmark">题</div><div><div class="brand-name">日本概况题库</div><div class="brand-sub">选择题全文 + 讲义全文 · 原文完整保留 · v2 柔彩版 · 目录美化</div></div><div class="spacer"></div><div class="mast-count">177 道选择题 · 5 章讲义</div></header>
 <div class="shell"><aside class="sidebar" aria-label="章节导航"><div class="search-wrap"><input id="search" type="search" placeholder="搜索题干、选项或讲义" aria-label="搜索"><span class="search-key">/</span></div>
-<p class="side-status" id="status"></p><div class="side-filter"><button class="btn" id="openFav" type="button">收藏列表 <span id="favCount">0</span></button></div><nav><p class="side-title">选择题全文</p><div class="chapter-nav"><a href="#choice-1">章</a></div><div class="chapter-nav"><a href="#choice-2">第二章</a></div><div class="chapter-nav"><a href="#choice-3">第三章</a></div><div class="chapter-nav"><a href="#choice-4">第四章</a></div><div class="chapter-nav"><a href="#choice-5">第五章</a></div><div class="chapter-nav"><a href="#choice-6">第六章</a></div><div class="chapter-nav"><a href="#choice-7">第七章</a></div><div class="chapter-nav"><a href="#choice-8">第九章</a></div><div class="chapter-nav"><a href="#choice-9">第十章</a></div><div class="chapter-nav"><a href="#choice-10">第十一章</a></div><div class="chapter-nav"><a href="#choice-11">第十二章</a></div><p class="side-title">讲义全文</p><div class="chapter-nav"><a href="#lec-1">第二章</a></div><div class="chapter-nav"><a href="#lec-2">第三章</a></div><div class="chapter-nav"><a href="#lec-3">第四章</a></div><div class="chapter-nav"><a href="#lec-4">第五章</a></div><div class="chapter-nav"><a href="#lec-5">第七章</a></div></nav></aside>
+<p class="side-status" id="status"></p><div class="side-filter"><button class="btn" id="openFav" type="button">收藏列表 <span id="favCount">0</span></button></div><nav><p class="side-title">选择题全文</p><div class="chapter-nav"><a class="side-link" data-chapter="choice-1" href="#choice-1"><span class="side-idx">01</span><span class="side-name">章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-2" href="#choice-2"><span class="side-idx">02</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-3" href="#choice-3"><span class="side-idx">03</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-4" href="#choice-4"><span class="side-idx">04</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-5" href="#choice-5"><span class="side-idx">05</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-6" href="#choice-6"><span class="side-idx">06</span><span class="side-name">第六章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-7" href="#choice-7"><span class="side-idx">07</span><span class="side-name">第七章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-8" href="#choice-8"><span class="side-idx">08</span><span class="side-name">第九章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-9" href="#choice-9"><span class="side-idx">09</span><span class="side-name">第十章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-10" href="#choice-10"><span class="side-idx">10</span><span class="side-name">第十一章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-11" href="#choice-11"><span class="side-idx">11</span><span class="side-name">第十二章</span></a></div><p class="side-title">讲义全文</p><div class="chapter-nav"><a class="side-link" data-chapter="lec-1" href="#lec-1"><span class="side-idx lec">01</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-2" href="#lec-2"><span class="side-idx lec">02</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-3" href="#lec-3"><span class="side-idx lec">03</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-4" href="#lec-4"><span class="side-idx lec">04</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-5" href="#lec-5"><span class="side-idx lec">05</span><span class="side-name">第七章</span></a></div></nav></aside>
 <main class="content"><section class="doc" id="doc-choice"><h2 class="doc-title">选择题全文</h2><p class="doc-desc">按原文档章节顺序整理，题干、翻译、选项、答案与讨论题全文照录。</p><section class="chapter" id="choice-1"><h3 class="chapter-title">章<small>21 条</small></h3><article class="card question" data-key="q1" data-search="1. 日本で面積が最も大きい都道府県はどこだろうか。
 翻译：日本面积最大的都道府县是哪里？
 A.北海道　B.鹿児島県　C.沖縄県　D.長崎県
@@ -1377,6 +1382,7 @@ C.いつも練習しているから  D.商業の町でビジネス戦法に長�
  var drawer=document.getElementById('tocDrawer'),scrim=document.getElementById('scrim'),fab=document.getElementById('tocFab');
  var panel=document.getElementById('favPanel');
  var items=Array.prototype.slice.call(document.querySelectorAll('.toc-item'));
+ var sideLinks=Array.prototype.slice.call(document.querySelectorAll('.side-link'));
  var chapters=Array.prototype.slice.call(document.querySelectorAll('.chapter'));
  function closeToc(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');scrim.hidden=true;fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-label','打开章节目录')}
  function openToc(){closeFav();drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');scrim.hidden=false;fab.setAttribute('aria-expanded','true');fab.setAttribute('aria-label','关闭章节目录');document.getElementById('closeToc').focus()}
@@ -1395,6 +1401,7 @@ C.いつも練習しているから  D.商業の町でビジネス戦法に長�
   var cur=null;chapters.forEach(function(c){if(!c.hidden&&c.getBoundingClientRect().top<=170)cur=c});
   if(!cur)cur=chapters.filter(function(c){return !c.hidden})[0];
   items.forEach(function(it){var active=cur&&it.getAttribute('data-chapter')===cur.id;it.classList.toggle('is-current',!!active);it.querySelector('.toc-current').hidden=!active});
+  sideLinks.forEach(function(a){a.classList.toggle('is-current',!!(cur&&a.getAttribute('data-chapter')===cur.id))});
  }
  window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){updateCurrent();ticking=false})},{passive:true});
  search.addEventListener('input',filter);
