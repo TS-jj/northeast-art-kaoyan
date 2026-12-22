@@ -1645,6 +1645,8 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
   }
   function qualityProfile(requested) {
     const query = new URLSearchParams(location.search).get('fluid');
+    // 手机窄屏改用 CSS 流体渐变，避免 4 个 WebGL 上下文拖慢滚动
+    if (innerWidth < 760 && query !== 'high') return { name: 'fallback', fps: 0, dpr: 1 };
     if (query === 'fallback') return { name: 'fallback', fps: 0, dpr: 1 };
     if (query === 'eco') requested = 'eco';
     if (requested === 'fallback') return { name: 'fallback', fps: 0, dpr: 1 };
@@ -1961,7 +1963,8 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
         renderer.init();
       });
       this.loop = this.loop.bind(this);
-      this.raf = requestAnimationFrame(this.loop);
+      // 没有任何 WebGL 渲染器（如手机 fallback）时不启动常驻循环
+      if (this.renderers.some(r => r.gl)) this.raf = requestAnimationFrame(this.loop);
       this.onVisibilityChange = () => { if (!document.hidden) this.renderers.forEach((renderer) => renderer.resize()); };
       document.addEventListener('visibilitychange', this.onVisibilityChange);
     }
@@ -2021,7 +2024,7 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
   var $ = function(q){ return root.querySelector(q); };
   var surface = $('.ao-stage'), deck = $('.ao-deck');
   var prev = $('[data-a=prev]'), next = $('[data-a=next]');
-  var index = 0, angle = 0, speed = 0, glide = null, drag = null, last = 0, frame = 0, visible = false, playing = false;
+  var index = 0, angle = 0, speed = 0, glide = null, drag = null, last = 0, frame = 0, visible = false, playing = false, suppressClick = false;
 
   var cards = chapters.map(function(ch,i){
     var c = document.createElement('button');
@@ -2031,7 +2034,7 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
     c.setAttribute('aria-hidden','true');
     c.innerHTML = '<span class="ao-card-face"><span class="ao-card-code">CH · ' + pad(i+1) + '</span><span class="ao-card-name">' + ch.name + '</span><span class="ao-card-sub">' + (ch.sub||'') + '</span></span>';
     c.addEventListener('click',function(){
-      if (drag && drag.moved) return;
+      if(suppressClick) return;
       center(i);
       var target = document.getElementById(ch.id);
       if (target) {
@@ -2100,7 +2103,8 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
       if(Math.abs(speed)<.26) center(nearest,360);
     }
     draw(now);
-    if(glide||speed||!reduced.matches) wake();
+    // 仅在真的有动画时才继续下一帧，静止时彻底停循环（避免常驻重绘导致滚动卡顿）
+    if(glide||speed) wake();
   }
   new IntersectionObserver(function(es){ visible=es[0].isIntersecting; wake(); }).observe(root);
   prev.addEventListener('click',function(){ center(index-1); });
@@ -2109,12 +2113,12 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
   surface.addEventListener('pointerdown',function(ev){
     stop();
     drag={x:ev.clientX,startAngle:angle,moved:false};
-    surface.setPointerCapture(ev.pointerId);
   });
   surface.addEventListener('pointermove',function(ev){
     if(!drag) return;
     var dx=ev.clientX-drag.x;
-    if(Math.abs(dx)>4) drag.moved=true;
+    if(Math.abs(dx)>5) drag.moved=true;
+    if(!drag.moved) return;
     angle=drag.startAngle+dx/210;
     draw(performance.now());
   });
@@ -2127,9 +2131,12 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
       var to=angle+Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
       glide={from:angle,to:to,start:performance.now(),duration:420};
       select(nearest); wake();
+      // 拖动后短时间内吞掉误触的 click
+      suppressClick=true;
+      setTimeout(function(){ suppressClick=false; },80);
     }
-    setTimeout(function(){ drag=null; },0);
   });
+  surface.addEventListener('pointercancel',function(){ drag=null; });
   surface.addEventListener('keydown',function(ev){
     if(ev.key==='ArrowLeft'){ center(index-1); ev.preventDefault(); }
     if(ev.key==='ArrowRight'){ center(index+1); ev.preventDefault(); }
