@@ -131,7 +131,7 @@ a{color:inherit;text-decoration:none}
  .masthead{padding:18px 20px}.mast-count{display:none}.shell{display:block}
  .sidebar{position:static;width:100%;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:14px 20px}
  .side-title,.sidebar nav{display:none}
- .content{padding:0 18px 60px}.card{padding:16px}.doc-title,.chapter-title{font-size:22px}
+ .content{padding:0 18px 60px}.card{padding:16px;box-shadow:none}.doc-title,.chapter-title{font-size:22px}
  .toc-fab{display:flex}
  .to-top{bottom:78px;right:14px}
 }
@@ -344,6 +344,11 @@ a{color:inherit;text-decoration:none}
   .metrics-band { padding: 34px 18px 6px; }
   .metrics-band::before{left:-40%;top:-240px}
   .metrics-band::after{left:0;top:-200px}
+  /* 手机端：停掉 fallback 的持续漂移动画（一直在动 filter 与 background-position），去掉毛玻璃与额外合成层 */
+  .fg-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+  .fg-card:hover{transform:none!important}
+  .fg-fluid-fallback{animation:none!important}
+  .fg-fluid-canvas{filter:none}
 }
 
 
@@ -364,8 +369,7 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(128deg,rgba(255,255,255,.82),rgba(255,255,255,.36) 34%,rgba(255,255,255,.72) 68%,rgba(255,255,255,.42)),
     linear-gradient(160deg,var(--accent-soft),var(--support-soft));
   border:1px solid rgba(255,255,255,.92);
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.98),inset -1px -1px 0 rgba(198,95,83,.18),0 14px 26px rgba(80,64,45,.16);
-  backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3)}
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.98),inset -1px -1px 0 rgba(198,95,83,.18),0 14px 26px rgba(80,64,45,.16)}
 .ao-card-face::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(122deg,transparent 0 32%,rgba(255,255,255,.55) 44%,transparent 56%),linear-gradient(180deg,rgba(255,255,255,.6),transparent 22%)}
 .ao-card.active .ao-card-face{border-color:var(--accent);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(198,95,83,.3),0 0 0 2px var(--accent-soft),0 18px 32px rgba(198,95,83,.22)}
 .ao-card-code{position:relative;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
@@ -380,6 +384,8 @@ a{color:inherit;text-decoration:none}
   .orbit-band{padding:8px 18px 24px}
   .ao-root{height:320px}
   .ao-hint{display:none}
+  /* 手机端：去掉逐卡的 filter 模糊（16 层混合滤镜很吃 GPU），景深改由透明度承担 */
+  .ao-card{filter:none!important;transition:none}
 }
 @media(prefers-reduced-motion:reduce){.ao-card{filter:none!important}}
 </style></head><body>
@@ -2159,6 +2165,7 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
   cards.forEach(function(c){var hit=!q||c.getAttribute('data-search').toLowerCase().indexOf(q)>-1;c.hidden=!hit;if(hit)shown++});
   document.querySelectorAll('.chapter').forEach(function(ch){ch.hidden=!Array.prototype.some.call(ch.querySelectorAll('.card'),function(c){return !c.hidden})});
   status.textContent=q?('当前显示 '+shown+' 张卡片'):('选择题 '+CHOICE+' 道 · 讨论题 '+DISC+' 道 · 讲义 '+LEC+' 章 · 已收藏 '+favs.size+' 题');
+  measure();updateCurrent(true);updateProgress();
  }
  function sourceOf(c){var s=c.querySelector('.src-text');return s?s.textContent:'来源：原文'}
  function renderFavList(){
@@ -2213,28 +2220,37 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
  scrim.addEventListener('click',function(){if(panel.classList.contains('open'))closeFav();else if(drawer.classList.contains('open'))closeToc()});
  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeToc)});
  document.addEventListener('keydown',function(ev){if(ev.key!=='Escape')return;if(panel.classList.contains('open'))closeFav();else if(drawer.classList.contains('open'))closeToc()});
- var ticking=false;
- function updateCurrent(){
-  var cur=null;chapters.forEach(function(c){if(!c.hidden&&c.getBoundingClientRect().top<=170)cur=c});
-  if(!cur)cur=chapters.filter(function(c){return !c.hidden})[0];
-  items.forEach(function(it){var active=cur&&it.getAttribute('data-chapter')===cur.id;it.classList.toggle('is-current',!!active);it.querySelector('.toc-current').hidden=!active});
-  sideLinks.forEach(function(a){a.classList.toggle('is-current',!!(cur&&a.getAttribute('data-chapter')===cur.id))});
- }
  var toTop=document.getElementById('toTop'), progRing=document.getElementById('toTopProg'), pctLabel=document.getElementById('toTopPct');
+ var ticking=false, curId='', chapterTops=[], docH=0, resizeTimer=0;
+ // 滚动时不再每帧读 17 次 getBoundingClientRect / scrollHeight：位置与页高只在布局变化时量一次
+ function measure(){
+  chapterTops=chapters.filter(function(c){return !c.hidden}).map(function(c){return {id:c.id,top:c.getBoundingClientRect().top+scrollY}});
+  docH=document.documentElement.scrollHeight-innerHeight;
+ }
+ function updateCurrent(force){
+  var y=scrollY+170, cur='';
+  for(var i=0;i<chapterTops.length;i++){if(chapterTops[i].top<=y)cur=chapterTops[i].id}
+  if(!cur&&chapterTops.length)cur=chapterTops[0].id;
+  if(!force&&cur===curId)return;
+  curId=cur;
+  items.forEach(function(it){var active=it.getAttribute('data-chapter')===cur;it.classList.toggle('is-current',active);it.querySelector('.toc-current').hidden=!active});
+  sideLinks.forEach(function(a){a.classList.toggle('is-current',a.getAttribute('data-chapter')===cur)});
+ }
  function updateProgress(){
-  var h=document.documentElement.scrollHeight-innerHeight, p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+  var p=docH>0?Math.min(1,Math.max(0,scrollY/docH)):0;
   progRing.style.strokeDashoffset=1-p;
   pctLabel.textContent=Math.round(p*100)+'%';
   toTop.classList.toggle('show',scrollY>420);
  }
  window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){updateCurrent();updateProgress();ticking=false})},{passive:true});
+ window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){measure();updateCurrent(true);updateProgress()},120)},{passive:true});
  toTop.addEventListener('click',function(){
   var arrow=toTop.querySelector('.arrow');
   arrow.animate([{transform:'none',opacity:1},{transform:'translateY(-6px)',opacity:0,offset:.42},{transform:'translateY(5px)',opacity:0,offset:.43},{transform:'none',opacity:1}],{duration:640,easing:'cubic-bezier(.4,0,.2,1)'});
   window.scrollTo({top:0,behavior:'smooth'});
  });
  search.addEventListener('input',filter);
- updateCurrent();updateProgress();refresh();
+ measure();updateCurrent(true);updateProgress();refresh();
 })();
 </script>
 </body></html>
