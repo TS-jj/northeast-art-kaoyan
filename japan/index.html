@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" id="themeColor" content="#FAF7F1">
+<script>(function(){var t='light';try{var s=localStorage.getItem('japan-theme-v1');if(s==='dark'||s==='light'){t=s}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark'}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 <title>日本概况 · 选择题与讲义全文</title><style>
 :root {
   --bg:#FAF7F1; --surface:#FFFFFF; --ink:#322E2A; --muted:#8A8178;
@@ -393,49 +395,68 @@ a{color:inherit;text-decoration:none}
 }
 
 
-/* DawnUI 06 · Acrylic Orbit 改造版：浅色亚克力章节环 */
-.orbit-band{padding:16px 40px 30px;background:var(--surface)}
-.orbit-band-inner{max-width:1120px;margin:0 auto}
-.ao-root{--card-accent:var(--accent);position:relative;width:100%;height:360px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,var(--accent-soft),transparent 62%),radial-gradient(ellipse at 82% 20%,var(--support-soft),transparent 55%),#F7F3EC;border:1px solid var(--line)}
-.ao-head{position:absolute;top:16px;left:20px;right:20px;display:flex;align-items:baseline;gap:10px;z-index:3}
-.ao-eyebrow{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--accent)}
-.ao-title{font-size:17px;font-weight:750;color:var(--ink)}
-.ao-hint{margin-left:auto;font-size:11px;color:var(--muted)}
-.ao-stage{position:absolute;inset:52px 0 46px;cursor:grab;touch-action:pan-y;outline-offset:-4px}
-.ao-stage:active{cursor:grabbing}
-.ao-plane{position:absolute;left:50%;top:50%;width:700px;height:280px;perspective:1200px;perspective-origin:50% 50%;pointer-events:none}
-.ao-deck{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.ao-card{position:absolute;left:0;top:0;width:106px;height:150px;margin-left:-53px;margin-top:-75px;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;transform-style:preserve-3d;transform-origin:50% 54%;will-change:transform;opacity:var(--ao-op,1);filter:brightness(var(--ao-bright,1)) blur(var(--ao-blur,0));transition:opacity .18s linear,filter .18s linear}
-.ao-card-face{position:absolute;inset:0;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:13px 12px;text-align:left;
-  background:linear-gradient(128deg,rgba(255,255,255,.82),rgba(255,255,255,.36) 34%,rgba(255,255,255,.72) 68%,rgba(255,255,255,.42)),
-    linear-gradient(160deg,var(--accent-soft),var(--support-soft));
-  border:1px solid rgba(255,255,255,.92);
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.98),inset -1px -1px 0 rgba(198,95,83,.18),0 14px 26px rgba(80,64,45,.16)}
-.ao-card-face::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(122deg,transparent 0 32%,rgba(255,255,255,.55) 44%,transparent 56%),linear-gradient(180deg,rgba(255,255,255,.6),transparent 22%)}
-.ao-card.active .ao-card-face{border-color:var(--accent);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(198,95,83,.3),0 0 0 2px var(--accent-soft),0 18px 32px rgba(198,95,83,.22)}
-.ao-card-code{position:relative;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
-.ao-card-name{position:relative;font-size:15px;font-weight:750;color:var(--ink);line-height:1.25;margin-top:3px}
-.ao-card-sub{position:relative;font-size:10px;color:var(--muted);margin-top:4px}
-.ao-controls{position:absolute;bottom:14px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;z-index:3}
-.ao-controls button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;transition:transform .18s var(--spring),background .18s}
-.ao-controls button:hover{background:var(--chip)}
-.ao-controls button:active{transform:scale(.92)}
-.ao-current{font-size:12px;font-weight:600;color:var(--ink);min-width:180px;text-align:center}
-@media(max-width:900px){
-  .orbit-band{padding:8px 18px 24px}
-  .ao-root{height:320px}
-  .ao-hint{display:none}
-  /* 手机端：去掉逐卡的 filter 模糊（16 层混合滤镜很吃 GPU），景深改由透明度承担 */
-  .ao-card{filter:none!important;transition:none}
+/* ---------- 日间/夜间主题切换 ---------- */
+html{color-scheme:light}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#171513; --surface:#211E1B; --ink:#EDE6DA; --muted:#A2978A;
+  --line:#37312B; --chip:#2B2621; --accent:#E4816F; --accent-soft:#3A2420;
+  --support:#84BBA8; --support-soft:#1F322C;
 }
-@media(prefers-reduced-motion:reduce){.ao-card{filter:none!important}}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#1C1A17 0,var(--bg) 420px);color:var(--ink)}
+html[data-theme="dark"] .btn{border-color:var(--line)}
+html[data-theme="dark"] #search:focus{background:var(--surface)}
+html[data-theme="dark"] .side-link.is-current .side-idx{color:#0E201A}
+html[data-theme="dark"] .card,html[data-theme="dark"] .gcard{box-shadow:0 2px 10px rgba(0,0,0,.28)}
+html[data-theme="dark"] .card:hover,html[data-theme="dark"] .gcard:hover{border-color:#4B4238;box-shadow:0 8px 22px rgba(0,0,0,.42)}
+html[data-theme="dark"] .card.is-faved{border-color:var(--accent);box-shadow:0 0 0 1px rgba(228,129,111,.22),0 6px 18px rgba(0,0,0,.35)}
+html[data-theme="dark"] .tag,html[data-theme="dark"] .g-tag{color:#9FD4C1}
+html[data-theme="dark"] .fav-btn.is-active{background:#2B2621;border-color:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+html[data-theme="dark"] .answer-line{color:#A9D9C7}
+html[data-theme="dark"] .lecture .body-line,html[data-theme="dark"] .lec-item{color:#D6CDC0}
+html[data-theme="dark"] .lec-lead{color:var(--ink)}
+html[data-theme="dark"] .lec-term{color:#9FD4C1;background:var(--support-soft)}
+html[data-theme="dark"] .lec-item::before{opacity:.8}
+/* 讲义译文批注：暖茶色在暗底上提亮，保持与原文墨色的区分 */
+html[data-theme="dark"] .tr-btn{border-color:#6A5538;background:#2A231A;color:#E5BC84}
+html[data-theme="dark"] .tr-btn:hover{background:#3A3022;border-color:#B98B4E}
+html[data-theme="dark"] .tr-btn[aria-expanded="true"]{background:#C99A55;border-color:#C99A55;color:#1E1710}
+html[data-theme="dark"] .tr-box{background:#2A231A;border-left-color:#C99A55}
+html[data-theme="dark"] .tr-tag{background:#3C3122;color:#E5BC84}
+html[data-theme="dark"] .tr-text{color:#E7D6B9}
+/* 抽屉、收藏面板、悬浮按钮 */
+html[data-theme="dark"] .toc-head{background:linear-gradient(120deg,#26221E,#2E2320)}
+html[data-theme="dark"] .fav-panel-head{background:linear-gradient(120deg,#26221E,#2E2222)}
+html[data-theme="dark"] .toc-current{background:#1C2E28;color:var(--support)}
+html[data-theme="dark"] .scrim{background:rgba(8,7,6,.6)}
+html[data-theme="dark"] .to-top{box-shadow:0 6px 18px rgba(0,0,0,.5)}
+html[data-theme="dark"] .toast{background:#8E3A32;color:#FFF4EE;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+/* 语法学习 */
+html[data-theme="dark"] .side-idx.gr{background:#33291B;color:#E5BC84}
+html[data-theme="dark"] .g-rule .g-label{color:#9FD4C1}
+html[data-theme="dark"] .g-ex .g-label{color:#FFA093;background:#3A2420}
+html[data-theme="dark"] .g-note .g-label{background:#33291B;color:#E5BC84}
+html[data-theme="dark"] .g-content{color:#D6CDC0}
+html[data-theme="dark"] .g-ex-item{background:#1A1714;border-left-color:#6A5538}
+html[data-theme="dark"] .g-zh{color:#D9B98A}
+html[data-theme="dark"] .g-note .g-content{color:#C7BEB1}
+/* 概览流体卡 */
+html[data-theme="dark"] .metrics-title .dim{color:#8E8478}
+html[data-theme="dark"] .fg-deck{--fg-page-bg:#1D1A17}
+/* 切换按钮 */
+.theme-toggle .tt-ic{width:14px;height:14px;flex:0 0 auto;display:block}
+.theme-toggle .tt-sun{display:none}
+.btn.theme-toggle[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+html[data-theme="dark"] .theme-toggle .tt-sun{display:block}
+html[data-theme="dark"] .theme-toggle .tt-moon{display:none}
+.toc-entry{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.side-filter .theme-toggle{display:none}}
 </style></head><body>
-<header class="masthead"><a class="brandmark" href="#" aria-label="回到顶部"><svg viewBox="0 0 44 22.9" width="29" height="15" aria-hidden="true"><rect width="32" height="10" rx="5" fill="currentColor"/><circle class="dawn-dot" cx="39" cy="5" r="5"/><rect x="12" y="12.9" width="32" height="10" rx="5" fill="currentColor"/></svg></a><span class="brand-name">日本概况题库</span><div class="spacer"></div><div class="mast-count"><b>177</b> 选择题 · <b>5</b> 章讲义 · v6 章节环版</div></header>
+<header class="masthead"><a class="brandmark" href="#" aria-label="回到顶部"><svg viewBox="0 0 44 22.9" width="29" height="15" aria-hidden="true"><rect width="32" height="10" rx="5" fill="currentColor"/><circle class="dawn-dot" cx="39" cy="5" r="5"/><rect x="12" y="12.9" width="32" height="10" rx="5" fill="currentColor"/></svg></a><span class="brand-name">日本概况题库</span><div class="spacer"></div><div class="mast-count"><b>177</b> 选择题 · <b>10</b> 討論話題 · <b>5</b> 章讲义</div><button class="btn btn-sm theme-toggle" type="button" aria-label="切换到夜间模式" aria-pressed="false"><svg class="tt-ic tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="tt-ic tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></svg><span class="tt-label">夜间</span></button></header>
 <section class="metrics-band" aria-label="题库概览"><div class="metrics-band-inner"><p class="metrics-kicker">组件 · 06 构件</p><h1 class="metrics-title">每一道题，<br><span class="dim">都值得好好读。</span></h1><p class="metrics-desc">选择题全文与讲义全文按原文照录，按章节、题型整理。用书签收藏，用目录跳转，进度随阅读流动。</p><div id="glassDeck"></div><p class="metrics-hint">流体玻璃卡片 · 改造自 DawnUI Glass Metrics（Apache-2.0）</p></div></section>
-<section class="orbit-band" aria-label="章节环导航"><div class="orbit-band-inner"><div id="acrylicOrbit"></div></div></section>
 <div class="shell"><aside class="sidebar" aria-label="章节导航"><div class="search-wrap"><input id="search" type="search" placeholder="搜索题干、选项或讲义" aria-label="搜索"><span class="search-key">/</span></div>
-<p class="side-status" id="status"></p><div class="side-filter"><button class="btn" id="openFav" type="button">收藏列表 <span id="favCount">0</span></button></div><nav><p class="side-title">选择题全文</p><div class="chapter-nav"><a class="side-link" data-chapter="choice-1" href="#choice-1"><span class="side-idx">01</span><span class="side-name">章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-2" href="#choice-2"><span class="side-idx">02</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-3" href="#choice-3"><span class="side-idx">03</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-4" href="#choice-4"><span class="side-idx">04</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-5" href="#choice-5"><span class="side-idx">05</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-6" href="#choice-6"><span class="side-idx">06</span><span class="side-name">第六章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-7" href="#choice-7"><span class="side-idx">07</span><span class="side-name">第七章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-8" href="#choice-8"><span class="side-idx">08</span><span class="side-name">第九章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-9" href="#choice-9"><span class="side-idx">09</span><span class="side-name">第十章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-10" href="#choice-10"><span class="side-idx">10</span><span class="side-name">第十一章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-11" href="#choice-11"><span class="side-idx">11</span><span class="side-name">第十二章</span></a></div><p class="side-title">讲义全文</p><div class="chapter-nav"><a class="side-link" data-chapter="lec-1" href="#lec-1"><span class="side-idx lec">01</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-2" href="#lec-2"><span class="side-idx lec">02</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-3" href="#lec-3"><span class="side-idx lec">03</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-4" href="#lec-4"><span class="side-idx lec">04</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-5" href="#lec-5"><span class="side-idx lec">05</span><span class="side-name">第七章</span></a></div><p class="side-title">语法学习</p><div class="chapter-nav"><a class="side-link" data-chapter="grammar" href="#grammar"><span class="side-idx gr">文</span><span class="side-name">语法学习</span></a></div></nav></aside>
-<main class="content"><section class="doc" id="doc-choice"><h2 class="doc-title">选择题全文</h2><p class="doc-desc">按原文档章节顺序整理，题干、翻译、选项、答案与讨论题全文照录。</p><section class="chapter" id="choice-1"><h3 class="chapter-title">章<small>21 条</small></h3><article class="card question" data-key="q1" data-search="1. 日本で面積が最も大きい都道府県はどこだろうか。
+<p class="side-status" id="status"></p><div class="side-filter"><button class="btn" id="openFav" type="button">收藏列表 <span id="favCount">0</span></button><button class="btn theme-toggle" type="button" aria-label="切换到夜间模式" aria-pressed="false"><svg class="tt-ic tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="tt-ic tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></svg><span class="tt-label">夜间</span></button></div><nav><p class="side-title">选择题全文</p><div class="chapter-nav"><a class="side-link" data-chapter="choice-1" href="#choice-1"><span class="side-idx">01</span><span class="side-name">章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-2" href="#choice-2"><span class="side-idx">02</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-3" href="#choice-3"><span class="side-idx">03</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-4" href="#choice-4"><span class="side-idx">04</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-5" href="#choice-5"><span class="side-idx">05</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-6" href="#choice-6"><span class="side-idx">06</span><span class="side-name">第六章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-7" href="#choice-7"><span class="side-idx">07</span><span class="side-name">第七章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-8" href="#choice-8"><span class="side-idx">08</span><span class="side-name">第九章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-9" href="#choice-9"><span class="side-idx">09</span><span class="side-name">第十章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-10" href="#choice-10"><span class="side-idx">10</span><span class="side-name">第十一章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="choice-11" href="#choice-11"><span class="side-idx">11</span><span class="side-name">第十二章</span></a></div><p class="side-title">讲义全文</p><div class="chapter-nav"><a class="side-link" data-chapter="lec-1" href="#lec-1"><span class="side-idx lec">01</span><span class="side-name">第二章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-2" href="#lec-2"><span class="side-idx lec">02</span><span class="side-name">第三章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-3" href="#lec-3"><span class="side-idx lec">03</span><span class="side-name">第四章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-4" href="#lec-4"><span class="side-idx lec">04</span><span class="side-name">第五章</span></a></div><div class="chapter-nav"><a class="side-link" data-chapter="lec-5" href="#lec-5"><span class="side-idx lec">05</span><span class="side-name">第七章</span></a></div><p class="side-title">语法学习</p><div class="chapter-nav"><a class="side-link" data-chapter="grammar" href="#grammar"><span class="side-idx gr">文</span><span class="side-name">语法学习</span></a></div></nav></aside>
+<main class="content"><section class="doc" id="doc-choice"><h2 class="doc-title">选择题全文</h2><p class="doc-desc">按原文档章节顺序整理，题干、翻译、选项、答案全文照录；每章末尾的「討論話題」即原文的课后开放讨论题，也一并保留。</p><section class="chapter" id="choice-1"><h3 class="chapter-title">章<small>21 条</small></h3><article class="card question" data-key="q1" data-search="1. 日本で面積が最も大きい都道府県はどこだろうか。
 翻译：日本面积最大的都道府县是哪里？
 A.北海道　B.鹿児島県　C.沖縄県　D.長崎県
 ✅答：A（北海道）
@@ -1734,15 +1755,10 @@ C.いつも練習しているから  D.商業の町でビジネス戦法に長�
 <button class="to-top" id="toTop" type="button" aria-label="返回顶部"><svg class="ring" viewBox="0 0 52 52" width="52" height="52"><circle class="track" cx="26" cy="26" r="22" pathLength="1"/><circle class="prog" id="toTopProg" cx="26" cy="26" r="22" pathLength="1"/></svg><svg class="arrow" viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span class="pct" id="toTopPct">0%</span></button>
 <button class="toc-fab" id="tocFab" type="button" aria-expanded="false" aria-controls="tocDrawer" aria-label="打开章节目录"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>目录</button>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="toc-drawer" id="tocDrawer" aria-label="章节目录" aria-hidden="true"><div class="toc-head"><div><p class="toc-kicker">快速跳转</p><h2>章节目录</h2></div><button class="btn btn-sm" id="closeToc" type="button">关闭</button></div><div class="toc-entry"><button class="btn" id="openFavFromToc" type="button">我的收藏 <span id="tocFavCount">0</span></button></div><ul class="toc-list"><li class="toc-item" data-chapter="choice-1"><a href="#choice-1"><span class="toc-name">章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-2"><a href="#choice-2"><span class="toc-name">第二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-3"><a href="#choice-3"><span class="toc-name">第三章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-4"><a href="#choice-4"><span class="toc-name">第四章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-5"><a href="#choice-5"><span class="toc-name">第五章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-6"><a href="#choice-6"><span class="toc-name">第六章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-7"><a href="#choice-7"><span class="toc-name">第七章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-8"><a href="#choice-8"><span class="toc-name">第九章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-9"><a href="#choice-9"><span class="toc-name">第十章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-10"><a href="#choice-10"><span class="toc-name">第十一章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-11"><a href="#choice-11"><span class="toc-name">第十二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-1"><a href="#lec-1"><span class="toc-name">讲义 · 第二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-2"><a href="#lec-2"><span class="toc-name">讲义 · 第三章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-3"><a href="#lec-3"><span class="toc-name">讲义 · 第四章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-4"><a href="#lec-4"><span class="toc-name">讲义 · 第五章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-5"><a href="#lec-5"><span class="toc-name">讲义 · 第七章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="grammar"><a href="#grammar"><span class="toc-name">语法学习</span><span class="toc-current" hidden>当前</span></a></li></ul></aside>
+<aside class="toc-drawer" id="tocDrawer" aria-label="章节目录" aria-hidden="true"><div class="toc-head"><div><p class="toc-kicker">快速跳转</p><h2>章节目录</h2></div><button class="btn btn-sm" id="closeToc" type="button">关闭</button></div><div class="toc-entry"><button class="btn" id="openFavFromToc" type="button">我的收藏 <span id="tocFavCount">0</span></button><button class="btn theme-toggle" type="button" aria-label="切换到夜间模式" aria-pressed="false"><svg class="tt-ic tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="tt-ic tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></svg><span class="tt-label">夜间</span><span class="tt-suffix">模式</span></button></div><ul class="toc-list"><li class="toc-item" data-chapter="choice-1"><a href="#choice-1"><span class="toc-name">章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-2"><a href="#choice-2"><span class="toc-name">第二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-3"><a href="#choice-3"><span class="toc-name">第三章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-4"><a href="#choice-4"><span class="toc-name">第四章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-5"><a href="#choice-5"><span class="toc-name">第五章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-6"><a href="#choice-6"><span class="toc-name">第六章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-7"><a href="#choice-7"><span class="toc-name">第七章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-8"><a href="#choice-8"><span class="toc-name">第九章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-9"><a href="#choice-9"><span class="toc-name">第十章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-10"><a href="#choice-10"><span class="toc-name">第十一章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="choice-11"><a href="#choice-11"><span class="toc-name">第十二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-1"><a href="#lec-1"><span class="toc-name">讲义 · 第二章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-2"><a href="#lec-2"><span class="toc-name">讲义 · 第三章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-3"><a href="#lec-3"><span class="toc-name">讲义 · 第四章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-4"><a href="#lec-4"><span class="toc-name">讲义 · 第五章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="lec-5"><a href="#lec-5"><span class="toc-name">讲义 · 第七章</span><span class="toc-current" hidden>当前</span></a></li><li class="toc-item" data-chapter="grammar"><a href="#grammar"><span class="toc-name">语法学习</span><span class="toc-current" hidden>当前</span></a></li></ul></aside>
 <aside class="fav-panel" id="favPanel" aria-label="收藏列表" aria-hidden="true"><div class="fav-panel-head"><div><p class="fav-panel-kicker">我的收藏</p><h2>收藏列表 <span id="favPanelCount">0</span></h2></div><button class="btn btn-sm" id="closeFav" type="button">关闭</button></div><p class="fav-hint">按原文顺序排列 · 点击「定位题目」跳转</p><ul id="favList"></ul></aside>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script>var CHOICE=177;var DISC=10;var LEC=5;
-window.__ORBIT_CHAPTERS__ = [
-{"id":"choice-1","name":"章","sub":"选择题"}, {"id":"choice-2","name":"第二章","sub":"选择题"}, {"id":"choice-3","name":"第三章","sub":"选择题"}, {"id":"choice-4","name":"第四章","sub":"选择题"}, {"id":"choice-5","name":"第五章","sub":"选择题"}, {"id":"choice-6","name":"第六章","sub":"选择题"}, {"id":"choice-7","name":"第七章","sub":"选择题"}, {"id":"choice-8","name":"第九章","sub":"选择题"}, {"id":"choice-9","name":"第十章","sub":"选择题"}, {"id":"choice-10","name":"第十一章","sub":"选择题"}, {"id":"choice-11","name":"第十二章","sub":"选择题"}, 
-{"id":"lec-1","name":"讲义第二章","sub":"讲义全文"}, {"id":"lec-2","name":"讲义第三章","sub":"讲义全文"}, {"id":"lec-3","name":"讲义第四章","sub":"讲义全文"}, {"id":"lec-4","name":"讲义第五章","sub":"讲义全文"}, {"id":"lec-5","name":"讲义第七章","sub":"讲义全文"}, 
-{"id":"grammar","name":"语法学习","sub":"重点语法"}
-];</script>
+<script>var CHOICE=177;var DISC=10;var LEC=5;</script>
 <script>
 window.__fluidApi = (function mountFluidGlass(root, cards) {
   'use strict';
@@ -2132,155 +2148,10 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
   return {values:()=>cards.map(c=>({...c,chart:{...c.chart}})), destroy:()=>manager.destroy()};
 })(document.getElementById('glassDeck'),[
  {"key":"card-01","label":"选择题","eyebrow":"CHOICE · 01","value":String(CHOICE),"unit":"道","change":0,"changeText":"12 章 · 原文照录","preset":"custom","a":"#ff3aa7","b":"#ff8050","c":"#7a2340","speed":1.5,"intensity":1.5,"pointer":1.3,"surface":1,"seed":1.7,"chart":{"enabled":false},"height":104},
- {"key":"card-02","label":"讨论题","eyebrow":"DISCUSSION · 02","value":String(DISC),"unit":"道","change":0,"changeText":"随章节附于题后","preset":"custom","a":"#f0a93b","b":"#e0653a","c":"#7a3a1f","speed":1.4,"intensity":1.5,"pointer":1.1,"surface":1,"seed":4.9,"chart":{"enabled":false},"height":104},
+ {"key":"card-02","label":"討論話題","eyebrow":"DISCUSSION · 02","value":String(DISC),"unit":"题","change":0,"changeText":"每章末尾的开放讨论题","preset":"custom","a":"#f0a93b","b":"#e0653a","c":"#7a3a1f","speed":1.4,"intensity":1.5,"pointer":1.1,"surface":1,"seed":4.9,"chart":{"enabled":false},"height":104},
  {"key":"card-03","label":"讲义章节","eyebrow":"LECTURE · 03","value":String(LEC),"unit":"章","change":0,"changeText":"逐段完整保留","preset":"custom","a":"#5ec2a8","b":"#7fb8e8","c":"#22604f","speed":1.3,"intensity":1.4,"pointer":0.9,"surface":1,"seed":8.4,"chart":{"enabled":false},"height":104},
  {"key":"card-04","label":"我的收藏","eyebrow":"FAVORITES · 04","value":"0","unit":"条","change":0,"changeText":"点击书签收藏","preset":"custom","a":"#b07ce8","b":"#e879a8","c":"#5b3b7a","speed":1.6,"intensity":1.5,"pointer":1.4,"surface":1,"seed":12.1,"chart":{"enabled":false},"height":104}
 ]);
-</script>
-<script>/* DawnUI 06 构件 · 亚克力环形卡片（Acrylic Orbit）改造版
-   源自 https://github.com/csuyincs-creator/3D-card-acrylic · Apache-2.0
-   经 DawnUI 适配后，改为本站浅色亚克力风格 + 章节跳转导航 */
-(function mountAcrylicNav(stage){
-  'use strict';
-  var chapters = window.__ORBIT_CHAPTERS__ || [];
-  if (!chapters.length) return;
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  var pad = function(n){ return String(n).padStart(2,'0'); };
-  var clamp = function(v,a,b){ return Math.min(b,Math.max(a,v)); };
-  var step = Math.PI*2/chapters.length;
-  var wrap = function(n){ return (n%chapters.length+chapters.length)%chapters.length; };
-  var params = { radius:268, depth:118, scale:82, tilt:0 };
-  var root = document.createElement('div');
-  root.className = 'ao-root';
-  root.innerHTML =
-    '<div class="ao-head"><span class="ao-eyebrow">06 · 构件 / ACRYLIC ORBIT</span><span class="ao-title">章节环</span><span class="ao-hint">拖动旋转 · 点选跳转</span></div>' +
-    '<div class="ao-stage" tabindex="0" role="group" aria-label="章节环形导航"><div class="ao-plane"><div class="ao-deck"></div></div></div>' +
-    '<div class="ao-controls"><button type="button" data-a="prev" aria-label="上一章">‹</button><span class="ao-current"></span><button type="button" data-a="next" aria-label="下一章">›</button></div>';
-  stage.appendChild(root);
-  var $ = function(q){ return root.querySelector(q); };
-  var surface = $('.ao-stage'), deck = $('.ao-deck');
-  var prev = $('[data-a=prev]'), next = $('[data-a=next]');
-  var index = 0, angle = 0, speed = 0, glide = null, drag = null, last = 0, frame = 0, visible = false, playing = false, suppressClick = false;
-
-  var cards = chapters.map(function(ch,i){
-    var c = document.createElement('button');
-    c.type = 'button';
-    c.className = 'ao-card';
-    c.dataset.index = i;
-    c.setAttribute('aria-hidden','true');
-    c.innerHTML = '<span class="ao-card-face"><span class="ao-card-code">CH · ' + pad(i+1) + '</span><span class="ao-card-name">' + ch.name + '</span><span class="ao-card-sub">' + (ch.sub||'') + '</span></span>';
-    c.addEventListener('click',function(){
-      if(suppressClick) return;
-      center(i);
-      var target = document.getElementById(ch.id);
-      if (target) {
-        var y = target.getBoundingClientRect().top + window.pageYOffset - 20;
-        window.scrollTo({top:y, behavior:'smooth'});
-      }
-    });
-    deck.appendChild(c);
-    return c;
-  });
-
-  function select(i){
-    index = wrap(i);
-    var ch = chapters[index];
-    cards.forEach(function(c,j){ c.classList.toggle('active', j===index); c.setAttribute('aria-hidden', j===index?'false':'true'); });
-    $('.ao-current').textContent = pad(index+1) + ' / ' + pad(chapters.length) + ' · ' + ch.name;
-  }
-  function resize(){
-    var s = Math.min(surface.clientWidth/700, 1.15);
-    $('.ao-plane').style.transform = 'translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
-  }
-  new ResizeObserver(resize).observe(surface);
-
-  function draw(now){
-    var breath = reduced.matches ? 0 : (1+Math.sin(now/6800*Math.PI*2))/2;
-    deck.style.transform = 'translateY(' + (-3*breath).toFixed(2) + 'px) scale(' + (params.scale/100*(1+.006*breath)).toFixed(3) + ')';
-    cards.forEach(function(card,i){
-      var a = angle + i*step, sin = Math.sin(a), cos = Math.cos(a);
-      var depth = (1+cos)/2, front = i===index;
-      var x = params.radius*sin;
-      var y = Math.sin(2*a)*7 + (1-depth)*6 - (front?1.4*breath:0);
-      var z = params.depth*cos + (front?4*breath:0);
-      var sc = (.68+.32*depth)*(front?1.05*(1+.012*breath):1);
-      var st = card.style;
-      st.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,' + z.toFixed(2) + 'px) rotateY(' + (-sin*18).toFixed(2) + 'deg) rotateZ(' + (-sin*2).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-      st.zIndex = 100+Math.round(depth*300)+(front?3:0);
-      st.setProperty('--ao-op', ((.42+depth*.58)*.96).toFixed(3));
-      st.setProperty('--ao-blur', front?'0px':((1-depth)*1.1).toFixed(2)+'px');
-      st.setProperty('--ao-bright', (.78+depth*.22+(front?.04:0)).toFixed(3));
-    });
-  }
-  function stop(){ playing=false; speed=0; glide=null; }
-  function center(i,duration){
-    duration = duration || 520;
-    stop();
-    var to = angle + Math.atan2(Math.sin(-i*step-angle), Math.cos(-i*step-angle));
-    select(i);
-    if (reduced.matches) angle = to;
-    else glide = {from:angle,to:to,start:performance.now(),duration:duration};
-    draw(performance.now()); wake();
-  }
-  function wake(){ if(visible && !frame && !document.hidden) frame=requestAnimationFrame(tick); }
-  function tick(now){
-    frame=0;
-    var dt=Math.min(.05,Math.max(0,(now-last)/1000)); last=now;
-    if(!visible||document.hidden||drag) return;
-    if(glide){
-      var t=clamp((now-glide.start)/glide.duration,0,1);
-      angle=glide.from+(glide.to-glide.from)*t*t*(3-2*t);
-      if(t===1) glide=null;
-    } else if(speed){
-      angle+=speed*dt;
-      var nearest=Math.round(-angle/step);
-      if(wrap(nearest)!==index) select(nearest);
-      speed*=Math.pow(.94,dt*60);
-      if(Math.abs(speed)<.26) center(nearest,360);
-    }
-    draw(now);
-    // 仅在真的有动画时才继续下一帧，静止时彻底停循环（避免常驻重绘导致滚动卡顿）
-    if(glide||speed) wake();
-  }
-  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; wake(); }).observe(root);
-  prev.addEventListener('click',function(){ center(index-1); });
-  next.addEventListener('click',function(){ center(index+1); });
-
-  surface.addEventListener('pointerdown',function(ev){
-    stop();
-    drag={x:ev.clientX,startAngle:angle,moved:false};
-  });
-  surface.addEventListener('pointermove',function(ev){
-    if(!drag) return;
-    var dx=ev.clientX-drag.x;
-    if(Math.abs(dx)>5) drag.moved=true;
-    if(!drag.moved) return;
-    angle=drag.startAngle+dx/210;
-    draw(performance.now());
-  });
-  surface.addEventListener('pointerup',function(ev){
-    if(!drag) return;
-    var moved=drag.moved; drag=null;
-    if(moved){
-      var nearest=Math.round(-angle/step);
-      var target=-nearest*step;
-      var to=angle+Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
-      glide={from:angle,to:to,start:performance.now(),duration:420};
-      select(nearest); wake();
-      // 拖动后短时间内吞掉误触的 click
-      suppressClick=true;
-      setTimeout(function(){ suppressClick=false; },80);
-    }
-  });
-  surface.addEventListener('pointercancel',function(){ drag=null; });
-  surface.addEventListener('keydown',function(ev){
-    if(ev.key==='ArrowLeft'){ center(index-1); ev.preventDefault(); }
-    if(ev.key==='ArrowRight'){ center(index+1); ev.preventDefault(); }
-  });
-
-  select(0); resize(); draw(performance.now()); wake();
-  window.__aoCenter = center;
-})(document.getElementById('acrylicOrbit'));
 </script>
 <script>
 (function(){
@@ -2294,7 +2165,7 @@ window.__fluidApi = (function mountFluidGlass(root, cards) {
   var q=search.value.trim().toLowerCase(),shown=0;
   cards.forEach(function(c){var hit=!q||c.getAttribute('data-search').toLowerCase().indexOf(q)>-1;c.hidden=!hit;if(hit)shown++});
   document.querySelectorAll('.chapter').forEach(function(ch){if(!ch.querySelector('.card'))return;ch.hidden=!Array.prototype.some.call(ch.querySelectorAll('.card'),function(c){return !c.hidden})});
-  status.textContent=q?('当前显示 '+shown+' 张卡片'):('选择题 '+CHOICE+' 道 · 讨论题 '+DISC+' 道 · 讲义 '+LEC+' 章 · 已收藏 '+favs.size+' 题');
+  status.textContent=q?('当前显示 '+shown+' 张卡片'):('选择题 '+CHOICE+' 道 · 章末討論話題 '+DISC+' 题 · 讲义 '+LEC+' 章 · 已收藏 '+favs.size+' 题');
   measure();updateCurrent(true);updateProgress();
  }
  function sourceOf(c){var s=c.querySelector('.src-text');return s?s.textContent:'来源：原文'}
@@ -2397,6 +2268,33 @@ if(lecture){lecture.addEventListener('click',function(ev){
  // 长主题的译文块在主题末尾：展开后若不在视口内，平滑滚到译文处，避免以为没反应
  if(open){var r=box.getBoundingClientRect();var tall=r.height>innerHeight-170;var target=tall?(r.top<70||r.top>innerHeight*0.42):(r.top<70||r.bottom>innerHeight-40);if(target){window.scrollTo({top:Math.max(0,scrollY+r.top-(tall?84:(innerHeight-r.height)/2)),behavior:'smooth'})}}
 });}
+// 日间/夜间主题切换：写入 localStorage 记忆；未手动选择时跟随系统深浅色
+var THEME_KEY='japan-theme-v1';
+var themeToggles=Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
+var themeMeta=document.getElementById('themeColor');
+function syncTheme(){
+ var dark=document.documentElement.getAttribute('data-theme')==='dark';
+ themeToggles.forEach(function(b){
+  b.setAttribute('aria-pressed',dark?'true':'false');
+  b.setAttribute('aria-label',dark?'切换到日间模式':'切换到夜间模式');
+  var l=b.querySelector('.tt-label');if(l)l.textContent=dark?'日间':'夜间';
+ });
+ if(themeMeta)themeMeta.setAttribute('content',dark?'#171513':'#FAF7F1');
+}
+function setTheme(t,persist){
+ document.documentElement.setAttribute('data-theme',t);
+ if(persist){try{localStorage.setItem(THEME_KEY,t)}catch(err){}}
+ syncTheme();
+ // 滚动条颜色模式可能改变可用宽度：稍后重测一次章节位置与页高
+ setTimeout(function(){measure();updateCurrent(true);updateProgress()},80);
+}
+themeToggles.forEach(function(b){b.addEventListener('click',function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true)})});
+if(window.matchMedia){
+ var schemeMQ=window.matchMedia('(prefers-color-scheme: dark)');
+ var onScheme=function(ev){var saved=null;try{saved=localStorage.getItem(THEME_KEY)}catch(err){}if(saved!=='dark'&&saved!=='light')setTheme(ev.matches?'dark':'light',false)};
+ if(schemeMQ.addEventListener)schemeMQ.addEventListener('change',onScheme);else if(schemeMQ.addListener)schemeMQ.addListener(onScheme);
+}
+syncTheme();
  measure();updateCurrent(true);updateProgress();refresh();
 })();
 </script>
